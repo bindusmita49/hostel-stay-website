@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Stay — Siksha 'O' Anusandhan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,500&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,400..600;1,9..144,100,400..600&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <noscript>
+    <style>#landing { display: none !important; }</style>
+  </noscript>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. LANDING (SPLASH) OVERLAY
+       ======================================================================= -->
+  <section id="landing" aria-label="Welcome to Hostel Stay">
+    <!-- Decorative inline SVG botanical line art -->
+    <div class="landing-deco" aria-hidden="true">
+      <!-- Soft sage wave & thin gold curve top-left -->
+      <svg class="deco-wave-tl" viewBox="0 0 320 180" fill="none">
+        <path d="M0 0 H240 C190 70 110 110 0 140 Z" fill="#E5E7D4" opacity="0.7"/>
+        <path d="M0 155 C120 120 205 75 265 0" stroke="#C9A15B" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Soft sage wave & thin gold curve bottom-right -->
+      <svg class="deco-wave-br" viewBox="0 0 320 180" fill="none">
+        <path d="M320 180 H80 C130 110 210 70 320 40 Z" fill="#E5E7D4" opacity="0.7"/>
+        <path d="M320 25 C200 60 115 105 55 180" stroke="#C9A15B" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Leaf sprig top-left -->
+      <svg class="deco-sprig-tl idle-sway" viewBox="0 0 160 160" fill="none">
+        <path d="M12 12 C45 48 80 85 118 125" stroke="#1E4D2B" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M38 38 C55 20 75 22 72 42 C54 46 42 42 38 38 Z" stroke="#1E4D2B" stroke-width="1.3"/>
+        <path d="M62 66 C42 74 34 92 52 96 C66 86 66 72 62 66 Z" stroke="#1E4D2B" stroke-width="1.3"/>
+        <path d="M88 94 C105 78 124 82 118 100 C102 104 92 98 88 94 Z" stroke="#C9A15B" stroke-width="1.3"/>
+        <circle cx="48" cy="48" r="2.5" fill="#C9A15B"/>
+        <circle cx="78" cy="82" r="2.5" fill="#C9A15B"/>
+        <circle cx="118" cy="125" r="2.5" fill="#C9A15B"/>
+      </svg>
+
+      <!-- Leaf sprig bottom-right -->
+      <svg class="deco-sprig-br idle-sway" viewBox="0 0 160 160" fill="none">
+        <path d="M148 148 C115 112 80 75 42 35" stroke="#1E4D2B" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M122 122 C105 140 85 138 88 118 C106 114 118 118 122 122 Z" stroke="#1E4D2B" stroke-width="1.3"/>
+        <path d="M98 94 C118 86 126 68 108 64 C94 74 94 88 98 94 Z" stroke="#1E4D2B" stroke-width="1.3"/>
+        <path d="M72 66 C55 82 36 78 42 60 C58 56 68 62 72 66 Z" stroke="#C9A15B" stroke-width="1.3"/>
+        <circle cx="112" cy="112" r="2.5" fill="#C9A15B"/>
+        <circle cx="82" cy="78" r="2.5" fill="#C9A15B"/>
+      </svg>
+
+      <!-- Loose single leaves -->
+      <svg class="deco-leaf-left idle-sway" viewBox="0 0 40 40" fill="none">
+        <path d="M6 34 C10 14 24 6 34 8 C32 22 22 32 6 34 Z" stroke="#1E4D2B" stroke-width="1.3"/>
+      </svg>
+      <svg class="deco-leaf-right idle-sway" viewBox="0 0 40 40" fill="none">
+        <path d="M34 34 C30 14 16 6 6 8 C8 22 18 32 34 34 Z" stroke="#C9A15B" stroke-width="1.3"/>
+      </svg>
+
+      <!-- Four-point sparkles -->
+      <svg class="deco-sparkle-tr idle-twinkle" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#C9A15B"/>
+      </svg>
+      <svg class="deco-sparkle-bl idle-twinkle" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#C9A15B"/>
+      </svg>
+    </div>
+
+    <!-- Top-right I&E Cell logo -->
+    <img
+      src="assets/logos/ie-cell-green.png"
+      alt="Innovation &amp; Entrepreneurship Cell logo"
+      class="landing-ie-logo"
+    >
+
+    <!-- Centred column: Logo + Title + Sub text -->
+    <div class="landing-center">
+      <img
+        src="assets/logos/soa-logo.png"
+        alt="Siksha 'O' Anusandhan logo"
+        class="landing-logo"
+      >
+
+      <h2 class="landing-title-splash">Hostel Stay</h2>
+      <p class="landing-sub-splash">Hostel Management: Make it simpler</p>
+    </div>
+
+    <button type="button" id="landing-skip" class="landing-skip">Skip</button>
+  </section>
+
+  <!-- Fixed Floating Navbar (direct child of body so splash transform never breaks position: fixed) -->
+  <nav class="nav-band" aria-label="Main navigation">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#how-it-works">How it works</a>
+    <a href="#contact">Contact</a>
+    <div class="download-wrap nav-download" tabindex="0">
+      <button type="button" class="btn-download-icon" disabled aria-disabled="true" aria-label="Download (coming soon)" title="Coming soon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span class="nav-dl__label">Download</span>
+      </button>
+      <span class="download-tooltip" role="tooltip">Coming soon</span>
+    </div>
+  </nav>
+
+  <!-- Fixed Top-Left Header: SOA logo stays visible; swap cell toggles wordmark <-> I&E logo -->
+  <header class="site-header">
+    <div class="brand-lockup">
+      <a class="brand-soa-link" href="#top" aria-label="Hostel Stay home">
+        <img class="brand-soa" src="assets/logos/soa-logo.png" alt="Siksha 'O' Anusandhan logo">
+      </a>
+      <div class="brand-swap">
+        <a class="brand-text" href="#top">Hostel<br>Stay</a>
+        <img class="brand-ie" src="assets/logos/ie-cell-green.png" alt="Innovation &amp; Entrepreneurship Cell logo" aria-hidden="true" inert>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="nav-dropdown"
+      aria-label="Toggle navigation"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <div id="nav-dropdown" class="nav-dropdown" hidden>
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       2. MAIN HOME PAGE (#home)
+       ======================================================================= -->
+  <main id="home">
+    <!-- Moving background blobs & sparkles -->
+    <div class="bg-dynamic" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <svg class="bg-sparkle s1" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s2" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s3" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s4" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s5" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s6" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s7" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s8" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s9" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+      <svg class="bg-sparkle s10" viewBox="0 0 24 24"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" fill="#D9C18F"/></svg>
+    </div>
+    <div id="top" class="first-screen">
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy fade-rise">
+            <div class="hero-text-block">
+              <h1 class="hero-title">Hostel Stay</h1>
+              <p class="hero-subline">Hostel Management: Make it simpler</p>
+              <p class="hero-lead">Ask for permission, an outing or leave from your phone.</p>
+              <p class="hero-lead">The right person approves in one tap. You see the status.</p>
+              <p class="hero-tagline">Your hostel life, just one tap away.</p>
+              <p class="hero-subline hero-desc">
+                Manage requests, check permissions, and stay connected with your hostel easily.
+              </p>
+            </div>
+
+            <div class="download-wrap hero-download" tabindex="0">
+              <button type="button" class="btn-download" disabled aria-disabled="true" title="Coming soon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download</span>
+              </button>
+              <span class="download-tooltip" role="tooltip">Coming soon</span>
+            </div>
+          </div>
+
+          <div class="hero-visuals fade-rise">
+            <div class="sage-wave-bg" aria-hidden="true"></div>
+            <div class="photo-stack">
+              <!-- PLACEHOLDER: replace with real campus photo -->
+              <div class="photo-card photo-card-back">
+                <img src="assets/photos/hostel-back.jpg" alt="Hostel room" width="1000" height="1200" loading="eager">
+              </div>
+              <!-- PLACEHOLDER: replace with real campus photo -->
+              <div class="photo-card photo-card-front">
+                <img src="assets/photos/hostel-front.jpg" alt="Hostel building" width="1200" height="900" loading="eager">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider bar below hero -->
+    <div class="divider-bar" aria-hidden="true"></div>
+    </div><!-- /#top -->
+
+    <!-- 2. Pinned Phone Scrollytelling (#how-it-works) -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <span class="section-kicker">How it works</span>
+        <h2 class="section-title">From your room to the gate</h2>
+        <p class="section-subtitle">
+          Going home for a cousin's wedding? Ask your warden without leaving your room.
+        </p>
+
+        <div class="scrolly-grid">
+          <div class="phone-column">
+            <div class="phone-frame" aria-live="polite">
+              <div class="phone-screen">
+                <span class="phone-badge" id="phone-step-badge">Step 1</span>
+                <h3 class="phone-screen-title" id="phone-step-title">Download the app</h3>
+                <p class="phone-screen-text" id="phone-step-text">
+                  Get Hostel Stay on your phone. It takes a minute.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="steps-column">
+            <article class="story-step is-active" data-step="Step 1" data-title="Download the app" data-text="Get Hostel Stay on your phone. It takes a minute.">
+              <h3 class="story-step-title">Step 1 &mdash; Download the app</h3>
+              <p>Get Hostel Stay on your phone. It takes a minute.</p>
+              <span class="story-note handwritten">coming soon</span>
+            </article>
+
+            <article class="story-step" data-step="Step 2" data-title="Log in according to your role" data-text="Pick Coordinator, Faculty, Warden, Guard or Super Admin, then sign in with your roll number.">
+              <h3 class="story-step-title">Step 2 &mdash; Log in according to your role</h3>
+              <p>Pick Coordinator, Faculty, Warden, Guard or Super Admin, then sign in with your roll number.</p>
+            </article>
+
+            <article class="story-step" data-step="Step 3" data-title="Manage your requests" data-text="Requests reach the right person. Approve or reject in one tap.">
+              <h3 class="story-step-title">Step 3 &mdash; Manage your requests</h3>
+              <p>Requests reach the right person. Approve or reject in one tap.</p>
+            </article>
+
+            <article class="story-step" data-step="Step 4" data-title="Keep track of everything" data-text="See every request and its status from your profile.">
+              <h3 class="story-step-title">Step 4 &mdash; Keep track of everything</h3>
+              <p>See every request and its status from your profile.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About Section (#about) -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="fade-rise">
+            <span class="section-kicker">About</span>
+            <h2 class="about-heading">Built by students, for students</h2>
+            <p class="about-text">
+              Hostel Stay is one app for hostel permissions and requests at Siksha 'O' Anusandhan.
+              Instead of walking across campus for paper slips, you send your request from your phone
+              and see the reply right away.
+            </p>
+            <p class="about-text">
+              Built by the Innovation &amp; Entrepreneurship Cell in [Year started] for [Number of hostels]
+              hostels, it keeps students, coordinators, faculty, wardens, and guards on the same page.
+            </p>
+
+            <div class="role-pills" aria-label="Supported roles">
+              <span class="role-pill">Coordinator</span>
+              <span class="role-pill">Faculty</span>
+              <span class="role-pill">Warden</span>
+              <span class="role-pill">Guard</span>
+              <span class="role-pill">Super Admin</span>
+            </div>
+
+            <div class="about-logos">
+              <img src="assets/logos/soa-logo.png" alt="Siksha 'O' Anusandhan Logo" class="about-logo-soa">
+              <img src="assets/logos/ie-cell-green.png" alt="Innovation &amp; Entrepreneurship Cell logo" class="about-logo-ie">
+            </div>
+          </div>
+
+          <div class="about-photo-wrap fade-rise">
+            <span class="sticker-badge">Made by students</span>
+            <!-- PLACEHOLDER: replace with real campus photo -->
+            <div class="about-photo-frame">
+              <img src="assets/photos/hostel-about.jpg" alt="Hostel building" width="1200" height="900" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Hostel Leadership & Coordinators Section -->
+    <section id="coordinators" class="section section-alt">
+      <div class="container">
+        <span class="section-kicker">Who to ask</span>
+        <h2 class="section-title">The people who look after your hostel</h2>
+        <p class="section-subtitle">
+          These are the people who see your requests. Reach out if something is stuck.
+        </p>
+
+        <div class="people-grid">
+          <!-- Card 1: Ranjan Mallick -->
+          <button type="button" class="person-card chief-card fade-rise" aria-haspopup="dialog" aria-label="View details for Ranjan Mallick, Chief Warden" data-initials="RM" data-name="Ranjan Mallick" data-role="Chief Warden" data-chief="true" data-block="[Hostel / block]" data-phone="[Phone]" data-email="[Email]" data-hours="[Available days and hours]" data-office="[Office location]" data-ask="[what this person helps with]">
+            <svg class="paper-pin" width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true">
+              <ellipse cx="13" cy="25" rx="5.5" ry="2" fill="rgba(11, 31, 58, 0.25)"/>
+              <line x1="13" y1="14" x2="13" y2="24" stroke="#8A8F98" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="13" cy="9.5" r="7.5" fill="#C62828"/>
+              <circle cx="10.5" cy="7" r="2.2" fill="#EF5350"/>
+            </svg>
+            <span class="chief-pill">Chief Warden</span>
+            <span class="person-avatar" aria-hidden="true">RM</span>
+            <span class="person-name">Ranjan Mallick</span>
+            <span class="person-role">Chief Warden</span>
+            <span class="person-block">[Hostel / block]</span>
+            <span class="person-contact">[Phone] &middot; [Email]</span>
+            <span class="person-hint">View details</span>
+          </button>
+
+          <!-- Card 2: Abhijeet Choudhary -->
+          <button type="button" class="person-card fade-rise" aria-haspopup="dialog" aria-label="View details for Abhijeet Choudhary, Student Affairs" data-initials="AC" data-name="Abhijeet Choudhary" data-role="Student Affairs" data-block="[Hostel / block]" data-phone="[Phone]" data-email="[Email]" data-hours="[Available days and hours]" data-office="[Office location]" data-ask="[what this person helps with]">
+            <svg class="paper-pin" width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true">
+              <ellipse cx="13" cy="25" rx="5.5" ry="2" fill="rgba(11, 31, 58, 0.25)"/>
+              <line x1="13" y1="14" x2="13" y2="24" stroke="#8A8F98" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="13" cy="9.5" r="7.5" fill="#C62828"/>
+              <circle cx="10.5" cy="7" r="2.2" fill="#EF5350"/>
+            </svg>
+            <span class="person-avatar" aria-hidden="true">AC</span>
+            <span class="person-name">Abhijeet Choudhary</span>
+            <span class="person-role">Student Affairs</span>
+            <span class="person-block">[Hostel / block]</span>
+            <span class="person-contact">[Phone] &middot; [Email]</span>
+            <span class="person-hint">View details</span>
+          </button>
+
+          <!-- Card 3: Tanmoy Parida -->
+          <button type="button" class="person-card fade-rise" aria-haspopup="dialog" aria-label="View details for Tanmoy Parida, Student Affairs Coordinator" data-initials="TP" data-name="Tanmoy Parida" data-role="Student Affairs Coordinator" data-block="[Hostel / block]" data-phone="[Phone]" data-email="[Email]" data-hours="[Available days and hours]" data-office="[Office location]" data-ask="[what this person helps with]">
+            <svg class="paper-pin" width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true">
+              <ellipse cx="13" cy="25" rx="5.5" ry="2" fill="rgba(11, 31, 58, 0.25)"/>
+              <line x1="13" y1="14" x2="13" y2="24" stroke="#8A8F98" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="13" cy="9.5" r="7.5" fill="#C62828"/>
+              <circle cx="10.5" cy="7" r="2.2" fill="#EF5350"/>
+            </svg>
+            <span class="person-avatar" aria-hidden="true">TP</span>
+            <span class="person-name">Tanmoy Parida</span>
+            <span class="person-role">Student Affairs Coordinator</span>
+            <span class="person-block">[Hostel / block]</span>
+            <span class="person-contact">[Phone] &middot; [Email]</span>
+            <span class="person-hint">View details</span>
+          </button>
+
+          <!-- Card 4: Debahuti Mishra -->
+          <button type="button" class="person-card fade-rise" aria-haspopup="dialog" aria-label="View details for Debahuti Mishra, HOD, CSE and Warden, Girls Hostel" data-initials="DM" data-name="Debahuti Mishra" data-role="HOD, CSE and Warden, Girls Hostel" data-block="Girls Hostel" data-phone="[Phone]" data-email="[Email]" data-hours="[Available days and hours]" data-office="[Office location]" data-ask="[what this person helps with]">
+            <svg class="paper-pin" width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true">
+              <ellipse cx="13" cy="25" rx="5.5" ry="2" fill="rgba(11, 31, 58, 0.25)"/>
+              <line x1="13" y1="14" x2="13" y2="24" stroke="#8A8F98" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="13" cy="9.5" r="7.5" fill="#C62828"/>
+              <circle cx="10.5" cy="7" r="2.2" fill="#EF5350"/>
+            </svg>
+            <span class="person-avatar" aria-hidden="true">DM</span>
+            <span class="person-name">Debahuti Mishra</span>
+            <span class="person-role">HOD, CSE and Warden, Girls Hostel</span>
+            <span class="person-block">Girls Hostel</span>
+            <span class="person-contact">[Phone] &middot; [Email]</span>
+            <span class="person-hint">View details</span>
+          </button>
+
+          <!-- Card 5: P K Sahu -->
+          <button type="button" class="person-card fade-rise" aria-haspopup="dialog" aria-label="View details for P K Sahu, Dean, ITER" data-initials="PS" data-name="P K Sahu" data-role="Dean, ITER" data-block="[Hostel / block]" data-phone="[Phone]" data-email="[Email]" data-hours="[Available days and hours]" data-office="[Office location]" data-ask="[what this person helps with]">
+            <svg class="paper-pin" width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true">
+              <ellipse cx="13" cy="25" rx="5.5" ry="2" fill="rgba(11, 31, 58, 0.25)"/>
+              <line x1="13" y1="14" x2="13" y2="24" stroke="#8A8F98" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="13" cy="9.5" r="7.5" fill="#C62828"/>
+              <circle cx="10.5" cy="7" r="2.2" fill="#EF5350"/>
+            </svg>
+            <span class="person-avatar" aria-hidden="true">PS</span>
+            <span class="person-name">P K Sahu</span>
+            <span class="person-role">Dean, ITER</span>
+            <span class="person-block">[Hostel / block]</span>
+            <span class="person-contact">[Phone] &middot; [Email]</span>
+            <span class="person-hint">View details</span>
+          </button>
+
+          <!-- Card 6: Dr Renu Sharma -->
+          <button type="button" class="person-card fade-rise" aria-haspopup="dialog" aria-label="View details for Dr Renu Sharma, Additional Dean, Student Affairs" data-initials="RS" data-name="Dr Renu Sharma" data-role="Additional Dean, Student Affairs" data-block="[Hostel / block]" data-phone="[Phone]" data-email="[Email]" data-hours="[Available days and hours]" data-office="[Office location]" data-ask="[what this person helps with]">
+            <svg class="paper-pin" width="26" height="28" viewBox="0 0 26 28" fill="none" aria-hidden="true">
+              <ellipse cx="13" cy="25" rx="5.5" ry="2" fill="rgba(11, 31, 58, 0.25)"/>
+              <line x1="13" y1="14" x2="13" y2="24" stroke="#8A8F98" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="13" cy="9.5" r="7.5" fill="#C62828"/>
+              <circle cx="10.5" cy="7" r="2.2" fill="#EF5350"/>
+            </svg>
+            <span class="person-avatar" aria-hidden="true">RS</span>
+            <span class="person-name">Dr Renu Sharma</span>
+            <span class="person-role">Additional Dean, Student Affairs</span>
+            <span class="person-block">[Hostel / block]</span>
+            <span class="person-contact">[Phone] &middot; [Email]</span>
+            <span class="person-hint">View details</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Footer (#contact) -->
+    <footer id="contact" class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-brand">
+            <img class="footer-ie" src="assets/logos/ie-cell-green.png" alt="Innovation &amp; Entrepreneurship Cell logo">
+            <p class="footer-made">Made by the Innovation &amp; Entrepreneurship Cell, SOA</p>
+          </div>
+          <p><strong>Hostel Stay</strong> &middot; Siksha 'O' Anusandhan</p>
+          <p>&copy; <span id="current-year"></span> Innovation &amp; Entrepreneurship Cell &middot; [Contact email] &middot; [Address]</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

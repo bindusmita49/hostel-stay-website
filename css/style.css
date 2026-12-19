@@ -1,0 +1,969 @@
+/* ==========================================================================
+   Hostel Stay — Main Stylesheet
+   Cream background, deep navy, and soft green accents.
+   ========================================================================== */
+
+/* 1. Colour Tokens */
+:root {
+  --navy:        #0B1F3A;  /* navbar, buttons, footer */
+  --royal:       #173B68;  /* branding, headings */
+  --ivory:       #F8F3E9;  /* main background */
+  --sage:        #B8CDBB;  /* decorative waves ONLY */
+  --emerald:     #287B68;  /* small accent text ONLY */
+  --gold:        #D9C18F;  /* borders and highlights */
+  --white:       #FFFFFF;
+  --shadow:      0 10px 28px rgba(11, 31, 58, 0.10);
+  --font-display: "Caprasimo", "Cooper Black", Georgia, serif;
+  --gutter:      4vw;
+  --logo-full:   max(64px, min(9.2vw, 20.9vh));
+  --logo:        var(--logo-full);
+
+  /* Landing (splash) tokens — DO NOT TOUCH */
+  --l-cream:     #FCF8ED;
+  --l-green:     #1E4D2B;
+  --l-gold:      #C9A15B;
+  --l-sage:      #E5E7D4;
+}
+
+/* 2. Base Reset & Typography */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  background-color: var(--cream);
+  color: var(--navy);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--navy);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Visible keyboard focus: 2px green outline */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Handwritten accent font (only for 2-3 short margin notes) */
+.handwritten {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+}
+
+/* 3. Layout Helpers */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 4.5rem 0;
+  position: relative;
+}
+
+.section-tint {
+  background-color: var(--green-tint);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  color: var(--navy);
+  opacity: 0.85;
+  max-width: 540px;
+  margin-bottom: 2.5rem;
+  font-size: 1.05rem;
+}
+
+/* Curved navy wave dividers between sections */
+.wave-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  background-color: var(--cream);
+}
+
+.wave-divider.to-tint {
+  background-color: var(--cream);
+}
+
+.wave-divider.to-cream {
+  background-color: var(--green-tint);
+}
+
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+/* 4. Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--navy);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+/* Disabled Download button: navy at 55% opacity, cursor not-allowed */
+.btn:disabled,
+.btn[disabled] {
+  background-color: rgba(16, 35, 72, 0.55);
+  color: var(--cream);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 5. Logo Placeholders */
+.logo-img {
+  max-height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-placeholder-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: 2px dashed rgba(45, 149, 116, 0.45);
+  border-radius: 12px;
+  background-color: var(--white);
+}
+
+.sticker-badge {
+  display: inline-block;
+  background-color: var(--green-soft);
+  color: var(--navy);
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  transform: rotate(-2deg);
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   6. Landing Page (index.html)
+   ========================================================================== */
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.25rem;
+}
+
+.landing-header {
+  padding-top: 1rem;
+}
+
+.landing-main {
+  max-width: 520px;
+  margin: 2rem auto;
+}
+
+.landing-title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  margin-bottom: 0.75rem;
+}
+
+.landing-tagline {
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.landing-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   7. Home Page Top Bar
+   ========================================================================== */
+.site-header {
+  padding: 1.15rem 0;
+  position: relative;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(16, 35, 72, 0.2);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.brand-logo {
+  height: 36px;
+  width: auto;
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: var(--green);
+}
+
+/* ==========================================================================
+   8. Home Page Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  padding-top: 2rem;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 3.5rem;
+}
+
+/* Pale green badge above heading */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--green-soft);
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-accent {
+  color: var(--green);
+  position: relative;
+  display: inline-block;
+}
+
+.hero-underline {
+  position: absolute;
+  left: -2%;
+  bottom: -0.15em;
+  width: 104%;
+  height: 0.25em;
+  pointer-events: none;
+}
+
+.hero-subline {
+  font-size: 1.15rem;
+  max-width: 480px;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.play-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+.play-link:hover {
+  color: var(--green);
+}
+
+/* Right side: Overlapping, offset photo cards + soft green shapes */
+.hero-visuals {
+  position: relative;
+  padding: 1rem 0 2.5rem;
+}
+
+.green-blob-shape {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  width: 85%;
+  height: 85%;
+  background-color: var(--green-soft);
+  border-radius: 48% 52% 60% 40% / 45% 40% 60% 55%;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+.photo-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.photo-card {
+  border: 3px solid var(--cream);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  background-color: var(--card);
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Back card: smaller, lower-left */
+.photo-card-back {
+  width: 46%;
+  aspect-ratio: 3 / 4;
+  border-radius: 80px 12px 12px 12px;
+  margin-right: -3rem;
+  margin-bottom: -1rem;
+  z-index: 1;
+}
+
+/* Front card: larger */
+.photo-card-front {
+  width: 62%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px 80px 12px 12px;
+  z-index: 2;
+}
+
+/* Floating cream pill bar overlapping bottom of photos */
+.floating-bar {
+  position: relative;
+  z-index: 4;
+  margin: -1.25rem auto 0;
+  background-color: var(--card);
+  color: var(--navy);
+  border-radius: 20px;
+  padding: 0.9rem 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 96%;
+  border: 1px solid rgba(16, 35, 72, 0.08);
+}
+
+.floating-item {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.floating-divider {
+  display: none;
+}
+
+/* Navy wave + Hero Footer Strip */
+.hero-navy-wave {
+  position: relative;
+  background-color: var(--navy);
+  color: var(--cream);
+  padding: 2rem 0 1.75rem;
+  margin-top: -1rem;
+}
+
+.hero-wave-top {
+  position: absolute;
+  top: -48px;
+  left: 0;
+  width: 100%;
+  height: 49px;
+  pointer-events: none;
+}
+
+.hero-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.strip-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(254, 247, 234, 0.25);
+  max-width: 180px;
+}
+
+.strip-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.building-outline {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 0;
+  width: 120px;
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   9. Pinned Phone Scrollytelling ("How it works")
+   ========================================================================== */
+.scrolly-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.phone-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.doodle-arrow {
+  width: 60px;
+  height: 44px;
+  margin-bottom: 0.5rem;
+  align-self: flex-start;
+}
+
+.phone-frame {
+  width: 260px;
+  height: 470px;
+  background-color: var(--navy);
+  border-radius: 36px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-screen {
+  background-color: var(--cream);
+  border-radius: 24px;
+  flex: 1;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.phone-badge {
+  display: inline-block;
+  background-color: var(--green-soft);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+  width: fit-content;
+}
+
+.phone-screen-title {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.phone-screen-text {
+  font-size: 0.95rem;
+}
+
+.steps-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.story-step {
+  border-left: 3px solid rgba(16, 35, 72, 0.15);
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  transition: border-color 0.3s ease;
+}
+
+.story-step.is-active {
+  border-left-color: var(--green);
+}
+
+.story-step-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  margin-bottom: 0.35rem;
+}
+
+.story-note {
+  display: inline-block;
+  font-size: 1.25rem;
+  color: var(--green);
+  margin-top: 0.25rem;
+  transform: rotate(-1.5deg);
+}
+
+/* ==========================================================================
+   10. Roles Section (Slightly rotated cream cards)
+   ========================================================================== */
+.roles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.role-card {
+  background-color: var(--card);
+  border-radius: 16px;
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.role-card:nth-child(1) { transform: rotate(-1.5deg); }
+.role-card:nth-child(2) { transform: rotate(1deg); }
+.role-card:nth-child(3) { transform: rotate(-0.5deg); }
+.role-card:nth-child(4) { transform: rotate(1.2deg); }
+.role-card:nth-child(5) { transform: rotate(-1deg); }
+
+.role-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.role-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   11. About & Team Sections
+   ========================================================================== */
+.about-box {
+  max-width: 680px;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  margin-bottom: 1.75rem;
+}
+
+.about-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.team-card {
+  background-color: var(--card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+}
+
+.team-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  object-fit: cover;
+  background-color: var(--green-soft);
+  margin-bottom: 1rem;
+}
+
+.team-role {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   12. Footer
+   ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  background-color: var(--navy);
+  color: var(--cream);
+  padding: 2.5rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.footer-logo-box {
+  background-color: var(--cream);
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   13. Responsive Breakpoints (768px & 1024px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .floating-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 999px;
+    padding: 0.65rem 0.9rem 0.65rem 1.5rem;
+    width: 100%;
+  }
+
+  .floating-divider {
+    display: inline-block;
+    width: 1px;
+    height: 20px;
+    background-color: rgba(16, 35, 72, 0.2);
+  }
+
+  .scrolly-grid {
+    grid-template-columns: 300px 1fr;
+    gap: 3.5rem;
+  }
+
+  .phone-column {
+    position: sticky;
+    top: 2rem;
+  }
+
+  .roles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem;
+  }
+
+  .roles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   14. Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   15. Landing (Splash) Overlay (#landing)
+   ========================================================================== */
+body.splash-active {
+  overflow: hidden;
+}
+
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100dvh;
+  width: 100%;
+  background-color: var(--l-cream);
+  color: var(--l-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* Subtle paper texture using CSS-only inline SVG noise at ~4% opacity */
+#landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.landing-ie-logo {
+  position: absolute;
+  top: clamp(16px, 3vw, 32px);
+  right: clamp(16px, 3vw, 40px);
+  z-index: 4;
+  width: clamp(96px, 13vw, 190px);
+  height: auto;
+  opacity: 0;
+}
+
+.landing-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+  width: 100%;
+}
+
+.landing-logo {
+  width: clamp(120px, 14vw, 180px);
+  height: auto;
+  margin-bottom: 1.75rem;
+  opacity: 0;
+}
+
+.landing-title-splash {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1.05;
+  color: var(--navy);
+  margin-bottom: 0.65rem;
+  opacity: 0;
+}
+
+.landing-sub-splash {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(30, 77, 43, 0.8);
+  opacity: 0;
+}
+
+/* Decorative inline SVGs */
+.landing-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.deco-wave-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(160px, 28vw, 320px);
+}
+
+.deco-wave-br {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: clamp(160px, 28vw, 320px);
+}
+
+.deco-sprig-tl {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  width: clamp(90px, 14vw, 170px);
+}
+
+.deco-sprig-br {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  width: clamp(90px, 14vw, 170px);
+}
+
+.deco-leaf-left {
+  position: absolute;
+  top: 48%;
+  left: 6%;
+  width: 34px;
+}
+
+.deco-leaf-right {
+  position: absolute;
+  top: 42%;
+  right: 6%;
+  width: 30px;
+}
+
+.deco-sparkle-tr {
+  position: absolute;
+  top: 20%;
+  right: 12%;
+  width: 24px;
+}
+
+.deco-sparkle-bl {
+  position: absolute;
+  bottom: 16%;
+  left: 14%;
+  width: 20px;
+}
+
+/* Skip button */
+.landing-skip {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 5;
+  background: transparent;
+  border: none;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--l-green);
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  opacity: 0.8;
+}
+
+.landing-skip:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+@media (max-width: 599px) {
+  .deco-sprig-tl,
+  .deco-sprig-br {
+    width: 72px;
+    opacity: 0.75;
+  }
+
+  .deco-leaf-left,
+  .deco-leaf-right {
+    display: none;
+  }
+}
